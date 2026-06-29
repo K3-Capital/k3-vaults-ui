@@ -34,6 +34,18 @@ Other names considered:
 - Do not rely on the README deployment table from `erc7540-wrapper`; those contracts may not match the current implementation.
 - Prefer environment-driven contract addresses and chain config.
 - Target a testnet environment backed by an Ethereum fork for initial testing.
-- Default claim UX should prefer full/max claims to reduce rounding and dust surprises; partial claims can be added later if needed.
+- Use the same wallet stack K3 uses in `dibor-app`: RainbowKit, wagmi, viem, and TanStack Query.
+- Expose both Max shortcuts and partial amount inputs for deposit and withdraw request/claim flows.
+- Operator approval UX is intentionally out of v1 scope.
+
+## Development
+
+```shell
+bun install
+bun run generate:abis # requires ../erc7540-wrapper/out after forge build, or set ERC7540_WRAPPER_DIR
+bun run dev
+```
+
+Copy `.env.example` to `.env.local` and set the public fork/testnet RPC, chain id, WalletConnect project id, and vault address.
 
 See [`docs/implementation-plan.md`](docs/implementation-plan.md) for the full build plan.
