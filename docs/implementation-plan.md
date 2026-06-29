@@ -11,12 +11,15 @@ Build a public web app where users can deposit into and withdraw from K3 ERC-754
 - ABI/types: generated inside this repository.
 - Branching/product complexity: keep minimal initially; add richer branching or multi-flow variants later.
 - Environment: testnet deployment backed by an Ethereum fork for testing before production.
+- Wallet connector stack: match `K3-Capital/dibor-app` with RainbowKit, wagmi, viem, and TanStack Query.
+- Deposit and withdraw UX: expose both Max shortcuts and partial amount inputs.
+- Operator approvals: not needed for v1.
 
 ## Recommended stack
 
 - TypeScript web app.
 - EVM reads/writes with `viem` and `wagmi`.
-- Wallet connection with the simplest K3-approved connector set, likely injected wallets plus WalletConnect/Reown.
+- Wallet connection with RainbowKit's K3-approved connector set, matching `dibor-app`.
 - Build/package tooling can be selected during scaffold; use the team's preferred frontend package manager (`bun`).
 
 ## Contract interactions
@@ -69,8 +72,8 @@ Also generate/read the underlying ERC-20 ABI for balances, decimals, allowances,
 
 4. **Claims**
    - show claimable deposit assets/shares and redeem shares/assets;
-   - default to max/full claim;
-   - submit `deposit`/`redeem` or `withdraw` as the opinionated v1 paths.
+   - default to max/full claim while still allowing partial claim amounts;
+   - submit `deposit` and `withdraw` as the opinionated v1 claim paths.
 
 5. **History/status**
    - event-derived request list if an indexer/RPC log reads are available;
@@ -101,7 +104,4 @@ Also generate/read the underlying ERC-20 ABI for balances, decimals, allowances,
 
 ## Open implementation follow-ups
 
-- Confirm final wallet connector stack.
-- Decide whether v1 exposes both `deposit/mint` and `withdraw/redeem`, or only opinionated full-claim paths.
-- Decide whether operator approvals are part of v1.
 - Decide whether event history needs a hosted indexer or RPC log reads are enough for the testnet fork.
