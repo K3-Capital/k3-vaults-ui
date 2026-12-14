@@ -27,7 +27,7 @@
     "@types/react-dom": "^18.2.22",
     "jsdom": "^24.1.1",
     "typescript": "^5.4.5",
-    "vite": "^6.0.5",
+    "vite": "~6.4.6",
     "vitest": "^1.6.0"
   },
   "packageManager": "bun@1.3.4"
